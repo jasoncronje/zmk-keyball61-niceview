@@ -7,7 +7,7 @@ config KEYBALL61_STATUS_SCREEN
 	  Draws both halves' displays in labelled blocks, read in portrait.
 	  The right half shows both batteries, the output, the active layer and the
 	  held modifiers; the left half shows its battery, its link to the right
-	  half and the right half's layer. Replaces zmk-nice-oled's widgets on the OLEDs (set
+	  half, the right half's layer and its held modifiers. Replaces zmk-nice-oled's widgets on the OLEDs (set
 	  CONFIG_NICE_OLED_WIDGET_STATUS=n alongside it) and ZMK's nice!view
 	  widget (set CONFIG_NICE_VIEW_WIDGET_STATUS=n).
 

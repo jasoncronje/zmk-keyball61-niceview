@@ -14,6 +14,7 @@
  *   BAT           this half's battery, big; a big bolt while charging
  *   LINK          OK or LOST
  *   LAYER         the right half's layer, -- until it arrives
+ *   MODS          the right half's MODS grid
  */
 
 #include <stdio.h>
@@ -91,13 +92,13 @@ static const struct {
     {&icon_sft, STATUS_MOD_SFT},
 };
 
-static void draw_mods(const struct central_status *s, int y) {
+static void draw_mods(uint8_t mods, int y) {
     draw_header("MODS", y, NULL, false);
 
     for (size_t i = 0; i < ARRAY_SIZE(mod_cells); i++) {
         int x = (i % 2) * (MOD_CELL_W + MOD_CELL_GAP);
         int cy = VALUE_Y(y) + (i / 2) * (MOD_CELL_H + MOD_CELL_GAP);
-        bool held = s->mods & mod_cells[i].mods;
+        bool held = mods & mod_cells[i].mods;
         const struct glyph *icon = mod_cells[i].icon;
 
         if (held) {
@@ -115,7 +116,7 @@ void layout_central(const struct central_status *status) {
     draw_output(status, SECOND_Y);
     // This half always knows its layer: "" shows an unnamed layer's index
     draw_layer(status->layer_name ? status->layer_name : "", status->layer_index, THIRD_Y);
-    draw_mods(status, FOURTH_Y);
+    draw_mods(status->mods, FOURTH_Y);
 }
 
 void layout_peripheral(const struct peripheral_status *status) {
@@ -127,4 +128,5 @@ void layout_peripheral(const struct peripheral_status *status) {
 
     // The right half sends an unnamed layer's index as its name
     draw_layer(status->layer_name, 0, THIRD_Y);
+    draw_mods(status->mods, FOURTH_Y);
 }

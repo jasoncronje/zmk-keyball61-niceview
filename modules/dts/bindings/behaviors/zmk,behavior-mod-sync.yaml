@@ -1,0 +1,8 @@
+description: |
+  Hands the held modifiers to the left half for its status screen. Not for
+  keymaps: the right half's status screen invokes it when they change, with
+  the STATUS_MOD_* bits as the param.
+
+compatible: "zmk,behavior-mod-sync"
+
+include: one_param.yaml

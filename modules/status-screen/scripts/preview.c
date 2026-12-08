@@ -58,6 +58,7 @@ int main(void) {
                                   .battery = 92,
                                   .linked = true,
                                   .layer_name = "MAIN",
+                                  .mods = STATUS_MOD_CMD,
                               });
     peripheral("left-charging", (struct peripheral_status){
                                     .battery = 100,

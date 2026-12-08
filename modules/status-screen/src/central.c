@@ -30,7 +30,7 @@ static atomic_t held_mods;
 // The left half's battery; 0 until it first reports
 static uint8_t peripheral_battery;
 
-static uint8_t status_mods(void) {
+uint8_t status_screen_mods(void) {
     uint8_t held = atomic_get(&held_mods);
     uint8_t mods = 0;
 
@@ -59,7 +59,7 @@ void status_screen_draw(void) {
         .peripheral_battery = peripheral_battery,
         .layer_name = zmk_keymap_layer_name(zmk_keymap_layer_index_to_id(layer)),
         .layer_index = layer,
-        .mods = status_mods(),
+        .mods = status_screen_mods(),
     };
 
     if (endpoint.transport == ZMK_TRANSPORT_USB) {

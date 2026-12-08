@@ -20,6 +20,12 @@
             compatible = "zmk,behavior-layer-sync";
             #binding-cells = <2>;
         };
+
+        // Hands the right half's held mods over the same way (mod_sync.c)
+        modsync: modsync {
+            compatible = "zmk,behavior-mod-sync";
+            #binding-cells = <1>;
+        };
     };
 };
 

@@ -44,6 +44,8 @@ struct peripheral_status {
     bool linked;
     // The right half's active layer (layer_sync.c); NULL until it first arrives
     const char *layer_name;
+    // The right half's held mods (mod_sync.c); none while the link is down
+    uint8_t mods;
 };
 
 void layout_central(const struct central_status *status);
