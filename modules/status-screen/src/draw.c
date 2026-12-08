@@ -129,7 +129,9 @@ void draw_text_right(const char *text, int right, int y, bool on) {
 void draw_header(const char *label, int y, const char *right, bool bolt) {
     draw_rect(0, y, SCREEN_W, HEADER_H, true);
     int text_y = y + (HEADER_H - HEADER_TEXT_H) / 2;
-    font_text(HEADER_FONT, label, 2, text_y, 1, false);
+    // Centred unless something sits on the right
+    int label_x = bolt || right ? 2 : (SCREEN_W - font_text_width(HEADER_FONT, label, 1)) / 2;
+    font_text(HEADER_FONT, label, label_x, text_y, 1, false);
     if (bolt) {
         draw_glyph(&icon_bolt, SCREEN_W - 7, y + 1, false);
     } else if (right) {

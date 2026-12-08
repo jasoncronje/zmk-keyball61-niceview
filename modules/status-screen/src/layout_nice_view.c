@@ -5,13 +5,14 @@
  * halves.
  *
  * Right half:
- *   BAT           this half's battery, big; a big bolt while charging
- *   BT n / USB    LINKED, SEARCH or PAIR / WIRED
+ *   BATTERY       this half's battery, big; a big bolt while charging
+ *   BLUETOOTH     the profile, alone while linked, else n SRCH or n PAIR /
+ *   or USB        WIRED
  *   LAYER         highest active layer's name
  *   MODS          2x2 grid of the Mac modifier symbols, a cell lit while held
  *
  * Left half:
- *   BAT           this half's battery, big; a big bolt while charging
+ *   BATTERY       this half's battery, big; a big bolt while charging
  *   LINK          OK or LOST
  *   LAYER         the right half's layer, -- until it arrives
  *   MODS          the right half's MODS grid
@@ -39,7 +40,7 @@
 
 // A big bolt instead of the level while charging
 static void draw_battery(uint8_t level, bool charging) {
-    draw_header("BAT", BATTERY_Y, NULL, false);
+    draw_header("BATTERY", BATTERY_Y, NULL, false);
     if (charging) {
         draw_glyph_scaled(&icon_bolt_big, (SCREEN_W - icon_bolt_big.w * 2) / 2,
                           VALUE_Y(BATTERY_Y), 2, true);
@@ -55,14 +56,18 @@ static void draw_output(const struct central_status *s, int y) {
         return;
     }
 
-    char profile[12];
-    snprintf(profile, sizeof(profile), "%d", s->profile);
-    draw_header("BT", y, profile, false);
+    draw_header("BLUETOOTH", y, NULL, false);
 
-    const char *state = s->output == STATUS_OUTPUT_BT_LINKED ? "LINKED"
-                        : s->output == STATUS_OUTPUT_BT_PAIR ? "PAIR"
-                                                             : "SEARCH";
-    draw_text_centered_scaled(state, VALUE_Y(y), VALUE_SCALE, true);
+    // The profile alone while linked; otherwise its state beside it, four
+    // letters at most so both fit at full size
+    char text[12];
+    if (s->output == STATUS_OUTPUT_BT_LINKED) {
+        snprintf(text, sizeof(text), "%d", s->profile);
+    } else {
+        snprintf(text, sizeof(text), "%d %s", s->profile,
+                 s->output == STATUS_OUTPUT_BT_PAIR ? "PAIR" : "SRCH");
+    }
+    draw_text_centered_scaled(text, VALUE_Y(y), VALUE_SCALE, true);
 }
 
 // NULL name: not known yet

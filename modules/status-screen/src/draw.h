@@ -39,8 +39,8 @@ void draw_text_centered(const char *text, int y, bool on);
 void draw_text_centered_scaled(const char *text, int y, int scale, bool on);
 void draw_text_right(const char *text, int right, int y, bool on);
 
-// A lit HEADER_H bar with a dark label on the left and optional text or bolt on
-// the right; 5 px text on the OLED, 7 px on the nice!view
+// A lit HEADER_H bar with a dark label, centred, or on the left when there is
+// text or a bolt on the right; 5 px text on the OLED, 7 px on the nice!view
 void draw_header(const char *label, int y, const char *right, bool bolt);
 
 // A battery level in big digits with a small %, centred
