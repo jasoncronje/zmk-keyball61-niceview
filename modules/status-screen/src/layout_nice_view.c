@@ -14,12 +14,9 @@
  *   BAT           this half's battery, big; a big bolt while charging
  *   LINK          OK or LOST
  *   LAYER         the right half's layer, -- until it arrives
- *   TOUCH ID      ON or OFF when forced; in auto, the minutes left before it
- *                 switches off, READY or ASLEEP
  */
 
 #include <stdio.h>
-#include <string.h>
 
 #include <zephyr/sys/util.h>
 
@@ -121,26 +118,6 @@ void layout_central(const struct central_status *status) {
     draw_mods(status, FOURTH_Y);
 }
 
-// The mode when it's forced on or off; in auto, the minutes left before it
-// switches off, READY, or ASLEEP once off
-static void draw_touchid(const struct peripheral_status *s, int y) {
-    draw_header("TOUCH ID", y, NULL, false);
-
-    char text[8];
-    if (s->touchid_mode == KEYBALL61_TOUCHID_ON) {
-        strcpy(text, "ON");
-    } else if (s->touchid_mode == KEYBALL61_TOUCHID_OFF) {
-        strcpy(text, "OFF");
-    } else if (!s->touchid_on) {
-        strcpy(text, "ASLEEP");
-    } else if (s->touchid_remaining_ms > 0) {
-        snprintf(text, sizeof(text), "%uM", DIV_ROUND_UP(s->touchid_remaining_ms, 60000U));
-    } else {
-        strcpy(text, "READY");
-    }
-    draw_text_centered_scaled(text, VALUE_Y(y), VALUE_SCALE, true);
-}
-
 void layout_peripheral(const struct peripheral_status *status) {
     draw_battery(status->battery, status->charging);
 
@@ -150,8 +127,4 @@ void layout_peripheral(const struct peripheral_status *status) {
 
     // The right half sends an unnamed layer's index as its name
     draw_layer(status->layer_name, 0, THIRD_Y);
-
-    if (status->touchid) {
-        draw_touchid(status, FOURTH_Y);
-    }
 }

@@ -60,7 +60,7 @@
         "custom.regex"
       ],
       "prBodyNotes": [
-        "Before merging: require a successful firmware build, flash the affected half using scripts/flash-keyball.py, and verify pointer movement, scrolling, typing, Bluetooth reconnect, and any affected display or Touch ID behavior. Build success alone does not verify hardware behavior."
+        "Before merging: require a successful firmware build, flash the affected half using scripts/flash-keyball.py, and verify pointer movement, scrolling, typing, Bluetooth reconnect, and any affected display behavior. Build success alone does not verify hardware behavior."
       ]
     },
     {

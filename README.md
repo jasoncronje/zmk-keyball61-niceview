@@ -25,7 +25,7 @@ I came to the Keyball61 from a [UHK 60](https://uhk.io/uhk60). The UHK 60 sold m
 - **PMW3610 trackball driver**: [kumamuk-git/zmk-pmw3610-driver](https://github.com/kumamuk-git/zmk-pmw3610-driver) with SPI. This allowed me to switch the trackball to vertical/side scroll on certain layers.
 - **Pointer acceleration in the firmware**: our own input processor (`modules/pointer-accel`) speeds the pointer up with ball speed, so it feels the same over USB and Bluetooth and on any computer. Turn the host's own acceleration off; on macOS: System Settings > Mouse > Advanced > Pointer acceleration.
 - **Native auto-mouse**: `zip_temp_layer` input processor instead of driver-level automouse. Excludes click positions, respects typing idle.
-- **Status screens**: our own module (`modules/status-screen`) draws labelled blocks for battery, output, layer, mods and Touch ID, with a layout for the nice!view.
+- **Status screens**: our own module (`modules/status-screen`) draws labelled blocks for battery, output, layer and mods, with a layout for the nice!view.
 - **BLE tuned**: optimized for Mac OS bluetooth connectivity and fixing latency issues. 
 
 ## Hardware Mods
@@ -40,7 +40,7 @@ The `keyball61_nv` shield runs the bought Keyball61 PCB with nice!views in place
 
 | Half | nice!view CS goes to | Why |
 |---|---|---|
-| Left | pm1 (P0.06): the pad marked D3/TX0 | the Touch ID enable moves to pm9 (P1.06), the pad marked B5, last on that edge |
+| Left | pm1 (P0.06): the pad marked D3/TX0 | free on this half |
 | Right | pm1 (P0.06): the pad marked D3/TX0 | the only free controller pin on this half |
 
 Build artifacts are `keyball61_nv_left nice_view` and `keyball61_nv_right nice_view`. They use the status screen module (`modules/status-screen`), with a layout drawn for the nice!view's 68×160 portrait screen. To preview the layouts without hardware, run `python3 modules/status-screen/scripts/preview.py <out-dir>`; it builds the firmware's drawing code on your Mac and writes PNGs.
@@ -73,7 +73,7 @@ The rules in `renovate.json` cover GitHub Actions and the annotated dependencies
 
 To activate, merge this configuration into the default branch and enable the Renovate GitHub App for this repository. Once the app processes the repository, use its Dependency Dashboard to inspect updates or request a check outside the schedule. Configuration in Git alone does not activate the bot.
 
-Before merging a firmware dependency update, inspect the upstream changes, require a successful firmware build, flash only the affected half with the helper below, and check pointer movement, scrolling, typing, Bluetooth reconnect, and affected display or Touch ID behavior. A build cannot verify physical behavior. Keep dependencies in separate PRs so regressions are easy to isolate.
+Before merging a firmware dependency update, inspect the upstream changes, require a successful firmware build, flash only the affected half with the helper below, and check pointer movement, scrolling, typing, Bluetooth reconnect, and affected display behavior. A build cannot verify physical behavior. Keep dependencies in separate PRs so regressions are easy to isolate.
 
 The manifest rules cover its three direct projects. Dependencies imported by ZMK remain governed by ZMK's own manifest.
 

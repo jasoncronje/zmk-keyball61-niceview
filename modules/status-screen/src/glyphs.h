@@ -24,5 +24,3 @@ extern const struct glyph icon_ctl;
 extern const struct glyph icon_opt;
 extern const struct glyph icon_cmd;
 extern const struct glyph icon_sft;
-extern const struct glyph icon_fingerprint_on;
-extern const struct glyph icon_fingerprint_off;

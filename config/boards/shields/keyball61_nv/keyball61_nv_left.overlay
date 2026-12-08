@@ -6,17 +6,6 @@
 
 #include "keyball61_nv.dtsi"
 
-/ {
-    zephyr,user {
-        /*
-         * Touch ID boost converter's En pad, wired to pm9 (P1.06): the pad
-         * marked B5, last on the D3/TX0 edge. Moved off D3/TX0 (pm1) for the
-         * nice!view's CS.
-         */
-        touchid-en-gpios = <&pro_micro 9 GPIO_ACTIVE_HIGH>;
-    };
-};
-
 &kscan0 {
 	row-gpios
         = <&pro_micro 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>

@@ -25,7 +25,7 @@ If the user runs the key logger (`tools/keylog`), the right half needs the `-key
 - There is no local build. Push, and GitHub Actions builds every shield in 2 to 7 minutes: `gh run list --commit <sha>`, `gh run watch <id> --exit-status`, `gh run download <id> -D <dir>`. Artifact names contain spaces, so quote them.
 - A push that touches `config/` makes the keymap-drawer bot push a `[Draw]` commit about 30 s later. Run `git pull --rebase` before the next push.
 - Flash by following `.agents/skills/keyball-firmware-flash/SKILL.md`. Never use Finder or `cp`.
-- The right half is the central and holds the keymap. Keymap, behavior, trackball and host Bluetooth changes need the right half only. Flash the left only for what it runs itself: its screen, Touch ID power, the split link.
+- The right half is the central and holds the keymap. Keymap, behavior, trackball and host Bluetooth changes need the right half only. Flash the left only for what it runs itself: its screen and the split link.
 - Never flash `settings_reset` unless asked.
 - A passed build or a checked transfer does not prove the change works. Ask the user to test on the keyboard, and wait for the answer before calling it done.
 

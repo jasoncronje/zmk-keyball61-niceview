@@ -10,9 +10,6 @@
  * Left half:
  *   BAT  [bolt]   this half's battery, big
  *   LINK          OK or LOST
- *   TID  A/ON/OFF fingerprint, crossed out while Touch ID is unpowered; under
- *                 it a bar shrinking through the off countdown, or dashes in
- *                 always-on mode; then the minutes left, READY or ASLEEP
  */
 
 #include <stdio.h>
@@ -97,55 +94,10 @@ void layout_central(const struct central_status *status) {
     draw_mods(status);
 }
 
-#define PRINT_X 1
-#define PRINT_Y 68
-
-#define BAR_Y (PRINT_Y + 30)
-#define BAR_HEIGHT 2
-
-// Always-on dashes: 2 px on, 2 px off, across the bar's width
-#define DASH_WIDTH 2
-#define DASH_PITCH 4
-
-static void draw_touchid(const struct peripheral_status *s) {
-    static const char *const mode_labels[] = {
-        [KEYBALL61_TOUCHID_AUTO] = "A",
-        [KEYBALL61_TOUCHID_ON] = "ON",
-        [KEYBALL61_TOUCHID_OFF] = "OFF",
-    };
-    draw_header("TID", 52, mode_labels[s->touchid_mode], false);
-
-    draw_glyph(s->touchid_on ? &icon_fingerprint_on : &icon_fingerprint_off, PRINT_X, PRINT_Y,
-               true);
-
-    if (s->touchid_mode == KEYBALL61_TOUCHID_ON) {
-        for (int x = 0; x < LAYOUT_TOUCHID_STEPS; x += DASH_PITCH) {
-            draw_rect(PRINT_X + x, BAR_Y, DASH_WIDTH, BAR_HEIGHT, true);
-        }
-    } else if (s->touchid_on && s->touchid_remaining_ms > 0) {
-        int width = DIV_ROUND_UP((uint64_t)LAYOUT_TOUCHID_STEPS * s->touchid_remaining_ms,
-                                 s->touchid_off_delay_ms);
-        width = CLAMP(width, 1, LAYOUT_TOUCHID_STEPS);
-        draw_rect(PRINT_X + (LAYOUT_TOUCHID_STEPS - width) / 2, BAR_Y, width, BAR_HEIGHT,
-                  true);
-
-        char minutes[8];
-        snprintf(minutes, sizeof(minutes), "%uM", DIV_ROUND_UP(s->touchid_remaining_ms, 60000U));
-        draw_text_centered(minutes, 108, true);
-        return;
-    }
-
-    draw_text_centered(s->touchid_on ? "READY" : "ASLEEP", 108, true);
-}
-
 void layout_peripheral(const struct peripheral_status *status) {
     draw_header("BAT", 0, NULL, status->charging);
     draw_big_percent(status->battery, 12);
 
     draw_header("LINK", 28, NULL, false);
     draw_text_centered(status->linked ? "OK" : "LOST", 40, true);
-
-    if (status->touchid) {
-        draw_touchid(status);
-    }
 }

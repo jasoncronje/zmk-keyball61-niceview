@@ -54,34 +54,20 @@ int main(void) {
                                 .mods = STATUS_MOD_CTL | STATUS_MOD_OPT,
                             });
 
-    const uint32_t delay = 870 * 1000;
-    peripheral("left-countdown", (struct peripheral_status){
-                                     .battery = 92,
-                                     .linked = true,
-                                     .touchid = true,
-                                     .touchid_mode = KEYBALL61_TOUCHID_AUTO,
-                                     .touchid_on = true,
-                                     .touchid_remaining_ms = 9 * 60 * 1000,
-                                     .touchid_off_delay_ms = delay,
-                                     .layer_name = "MAIN",
-                                 });
-    peripheral("left-always-on", (struct peripheral_status){
-                                     .battery = 100,
-                                     .charging = true,
-                                     .linked = true,
-                                     .touchid = true,
-                                     .touchid_mode = KEYBALL61_TOUCHID_ON,
-                                     .touchid_on = true,
-                                     .touchid_off_delay_ms = delay,
-                                     .layer_name = "FUNCTION",
-                                 });
-    peripheral("left-asleep", (struct peripheral_status){
-                                  .battery = 41,
-                                  .linked = false,
-                                  .touchid = true,
-                                  .touchid_mode = KEYBALL61_TOUCHID_AUTO,
-                                  .touchid_on = false,
-                                  .touchid_off_delay_ms = delay,
+    peripheral("left-linked", (struct peripheral_status){
+                                  .battery = 92,
+                                  .linked = true,
+                                  .layer_name = "MAIN",
                               });
+    peripheral("left-charging", (struct peripheral_status){
+                                    .battery = 100,
+                                    .charging = true,
+                                    .linked = true,
+                                    .layer_name = "FUNCTION",
+                                });
+    peripheral("left-lost", (struct peripheral_status){
+                                .battery = 41,
+                                .linked = false,
+                            });
     return 0;
 }

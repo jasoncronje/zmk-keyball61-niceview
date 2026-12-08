@@ -17,7 +17,6 @@ from pathlib import Path
 
 MODULE = Path(__file__).resolve().parent.parent
 SRC = MODULE / 'src'
-TOUCHID_INCLUDE = MODULE.parent / 'touchid-power' / 'include'
 
 UTIL_STUB = """#pragma once
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
@@ -46,7 +45,7 @@ def build_and_run(work, defines, layout):
     sources = [SRC / 'draw.c', SRC / 'glyphs.c', SRC / 'layout_common.c', SRC / layout,
                MODULE / 'scripts' / 'preview.c']
     subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
-                    *defines, f'-I{work / "include"}', f'-I{SRC}', f'-I{TOUCHID_INCLUDE}',
+                    *defines, f'-I{work / "include"}', f'-I{SRC}',
                     *map(str, sources), '-o', str(binary)], check=True)
     out = subprocess.run([str(binary)], check=True, capture_output=True, text=True).stdout
 

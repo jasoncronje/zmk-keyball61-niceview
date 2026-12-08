@@ -11,8 +11,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <keyball61/touchid_power.h>
-
 // Held modifiers, either side's key
 #define STATUS_MOD_CTL (1U << 0)
 #define STATUS_MOD_OPT (1U << 1)
@@ -44,25 +42,9 @@ struct peripheral_status {
     uint8_t battery;
     bool charging;
     bool linked;
-    // false when the build has no Touch ID power control
-    bool touchid;
-    enum keyball61_touchid_mode touchid_mode;
-    bool touchid_on;
-    // 0 when no off countdown is running
-    uint32_t touchid_remaining_ms;
-    uint32_t touchid_off_delay_ms;
     // The right half's active layer (layer_sync.c); NULL until it first arrives
     const char *layer_name;
 };
-
-// Redraws through the Touch ID off countdown (peripheral.c); the OLED's
-// countdown bar is this many pixels wide, one per redraw. 60 keeps the
-// nice!view's minutes left within 15 s of the real time.
-#ifdef CONFIG_KEYBALL61_STATUS_SCREEN_NICE_VIEW
-#define LAYOUT_TOUCHID_STEPS 60
-#else
-#define LAYOUT_TOUCHID_STEPS 30
-#endif
 
 void layout_central(const struct central_status *status);
 void layout_peripheral(const struct peripheral_status *status);
